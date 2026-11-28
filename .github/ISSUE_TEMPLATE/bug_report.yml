@@ -1,0 +1,14 @@
+name: Bug report
+description: Report a reproducible foundation defect
+title: "bug: "
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction, expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Python, OS, CPU architecture and dependency versions

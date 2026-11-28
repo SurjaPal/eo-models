@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+[project]
+name = "eo-models-reference"
+version = "0.1.0"
+description = "Independent synthetic EO contribution tutorial"
+requires-python = ">=3.11,<3.15"
+license = "Apache-2.0"
+dependencies = ["numpy>=1.26,<3"]
+[project.optional-dependencies]
+export = ["onnx>=1.17,<2"]
+inference = ["onnxruntime>=1.20,<2"]
+test = ["pytest>=8,<10"]
+[project.scripts]
+eo-reference = "reference_model.cli:main"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["optional: optional ONNX export/runtime test", "hardware: physical device validation"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/reference_model"]

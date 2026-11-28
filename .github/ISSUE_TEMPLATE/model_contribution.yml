@@ -1,0 +1,27 @@
+name: Independent model contribution
+description: Propose a complete standalone EO model pipeline
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective, task, sensor and assigned directory
+    validations:
+      required: true
+  - type: textarea
+    id: independence
+    attributes:
+      label: Independent dataset, training, evaluation, inference and export plan
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Verified datasets, licenses, references and synthetic offline tests
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Measurable acceptance criteria and resource constraints
+    validations:
+      required: true

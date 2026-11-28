@@ -1,0 +1,611 @@
+[
+  {
+    "key": "unet-segmentation",
+    "title": "Implement end-to-end U-Net wildfire segmentation",
+    "path": "models/wildfire/unet-segmentation",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "advanced"
+    ],
+    "motivation": "Pixel-level active-fire maps enable spatial wildfire analysis, while complete reproducible baselines let researchers assess sensor and compute tradeoffs.",
+    "objective": "Deliver a standalone multispectral U-Net pipeline from dataset preparation through trained patch inference and portable export.",
+    "dataset": "Sen2Fire is publicly downloadable with a CC-BY-4.0 record. Its reference masks originate in coarser MODIS fire products; resampling does not establish high-resolution perimeter truth. Independently document band mapping, weak-label implications and area-based splits, or justify another appropriately licensed dataset.",
+    "references": [
+      "sen2fire",
+      "unet",
+      "ort"
+    ],
+    "requirements": [
+      "Select/version a public active-fire segmentation dataset; include source URL, license/citation and a complete local adapter. Do not require a dataset contribution from this repository.",
+      "Accept documented float32 CHW/NCHW multispectral patches with explicit ordered bands, normalization, nodata/valid masks and preserved geospatial metadata.",
+      "Implement configurable U-Net encoder/decoder, input channels and binary or multiclass logits; synchronize image/mask transforms without corrupting class IDs.",
+      "Implement seeded training and validation, checkpoints/resume, configurable BCE/cross-entropy and Dice loss or a justified combination, and geographic/event-level split isolation.",
+      "Evaluate valid-pixel precision, recall, F1, IoU and Dice with explicit thresholds, averaging and zero-denominator policy on a held-out real split.",
+      "Predict one image patch independently of training; document probability/mask output shapes, class definitions and nodata encoding.",
+      "Export ONNX where supported, report unsupported operators if any, and compare CPU exported predictions against the original model using declared absolute/relative tolerances.",
+      "Provide a model card, independently installable training/inference manifests, complete configuration and validated metadata with actual artifact hashes."
+    ],
+    "tests": "Train/evaluate/predict/export a reduced U-Net on tiny generated multispectral masks. Cover odd sizes/padding, absent fire, ignored labels, all-nodata samples, malformed channel order/config, checkpoint reload and ONNX parity. Never download pretrained weights in standard tests.",
+    "outscope": "Other architectures, large-raster tiling frameworks, public dataset generation services, fusion, forecasting and production emergency response.",
+    "draft": "docs/contribution-issues/01-unet-segmentation.md",
+    "marker": "<!-- eo-models-contribution:unet-segmentation -->"
+  },
+  {
+    "key": "mobilenet-classification",
+    "title": "Implement end-to-end MobileNetV3 wildfire classification",
+    "path": "models/wildfire/mobilenet-classification",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "classification",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "edge-computing",
+      "intermediate"
+    ],
+    "motivation": "Image-level wildfire screening can reduce downstream processing on constrained devices when probabilities, false alarms and runtime costs are reported honestly.",
+    "objective": "Deliver a complete lightweight MobileNetV3 satellite patch classifier with independent training, evaluation, inference and export.",
+    "dataset": "Sen2Fire (public, CC-BY-4.0) is a candidate source for independently derived image-level presence labels. Define how valid fire pixels become patch labels and avoid leakage; this is a derived classification task, not pixel segmentation. Verify suitability or select another licensed satellite dataset.",
+    "references": [
+      "sen2fire",
+      "mobile",
+      "vision",
+      "ort"
+    ],
+    "requirements": [
+      "Own dataset acquisition/preparation and patch-level label derivation; record dataset version/license and geographically separated train/validation/test splits.",
+      "Adapt MobileNetV3-Small or Large input convolutions to the declared spectral channels and document random initialization or separately licensed pretrained weights.",
+      "Implement seeded configurable training, validation, checkpointing, class imbalance handling and preprocessing fitted only on training data.",
+      "Expose inference-only image-level class-1 wildfire presence probabilities with explicit threshold and class order; do not advertise segmentation masks.",
+      "Evaluate precision, recall, F1 and false-positive rate with denominator/confusion counts and a documented held-out threshold selection protocol.",
+      "Measure serialized model size and CPU inference mean/median/P95 latency under documented batch/thread/warmup settings; record the hardware and real artifact digest.",
+      "Export ONNX where supported and compare CPU predictions with original framework predictions within documented tolerances.",
+      "Provide separate training/inference requirements, independent synthetic example/tests, metadata, complete config and model card."
+    ],
+    "tests": "Generate multichannel positive/negative patches locally; test channel adaptation, singleton/batched probabilities, imbalance/all-negative inputs, threshold behavior, deterministic checkpoint reload, CPU inference without training imports, export parity and empty/invalid data errors.",
+    "outscope": "Pixel segmentation, shared MobileNet backbones consumed by another issue, centralized dataset infrastructure and operational wildfire alert delivery.",
+    "draft": "docs/contribution-issues/02-mobilenet-classification.md",
+    "marker": "<!-- eo-models-contribution:mobilenet-classification -->"
+  },
+  {
+    "key": "mobilenet-segmentation",
+    "title": "Implement end-to-end MobileNetV3 wildfire segmentation",
+    "path": "models/wildfire/mobilenet-segmentation",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "edge-computing",
+      "advanced"
+    ],
+    "motivation": "A lightweight segmentation decoder can provide spatial fire predictions under memory and latency constraints, but requires an independent complete evaluation.",
+    "objective": "Deliver a multispectral MobileNetV3-backbone semantic segmentation pipeline with its own decoder, adapters, training and inference.",
+    "dataset": "Sen2Fire is available under the dataset record\u2019s CC-BY-4.0 terms. Its MODIS-derived masks have coarse-label limitations. Select and justify bands, label treatment and spatially isolated splits; no classification contribution is required.",
+    "references": [
+      "sen2fire",
+      "mobile",
+      "vision",
+      "ort"
+    ],
+    "requirements": [
+      "Implement an independent public-dataset adapter and local preprocessing for multispectral imagery, masks, validity and geospatial provenance.",
+      "Adapt a MobileNetV3 backbone to the declared channels and implement a lightweight decoder such as LR-ASPP; keep architecture/code/weight licensing distinct.",
+      "Implement seeded configurable training/validation, loss functions, class imbalance handling, checkpoints and independent held-out evaluation.",
+      "Produce pixel-level probability/logit tensors and masks with documented class axis, spatial sizing, threshold and nodata semantics.",
+      "Report valid-pixel precision, recall, F1, IoU and Dice, class prevalence and split/leakage methodology.",
+      "Measure model artifact size, CPU latency and peak process memory with explicit sampling/scope, warmups, batches, threads and hardware.",
+      "Export ONNX where supported and validate numerical prediction/mask parity against the original implementation.",
+      "Include independent manifests, config, model/dataset metadata, synthetic example, automated tests and a model card."
+    ],
+    "tests": "Run a tiny CPU train/evaluate/predict cycle with generated masks and no weight downloads. Check decoder resolution, odd image sizes, nodata exclusion, empty foreground, export parity, reload determinism and CPU-only inference manifests.",
+    "outscope": "Depending on or modifying the MobileNetV3 classification contribution; production raster streaming, other architectures and hardware-specific optimizers.",
+    "draft": "docs/contribution-issues/03-mobilenet-segmentation.md",
+    "marker": "<!-- eo-models-contribution:mobilenet-segmentation -->"
+  },
+  {
+    "key": "segformer-segmentation",
+    "title": "Implement end-to-end SegFormer wildfire segmentation",
+    "path": "models/wildfire/segformer-segmentation",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "advanced"
+    ],
+    "motivation": "Transformer segmentation offers an alternative accuracy/resource tradeoff that should be reproducibly measured for EO sensors and constrained inference.",
+    "objective": "Deliver an independently executable multispectral SegFormer training/evaluation/inference pipeline and resource suitability report.",
+    "dataset": "Use a justified public active-fire segmentation dataset. Sen2Fire\u2019s record declares CC-BY-4.0; its labels are not exact high-resolution perimeters. Independently implement preparation and provenance, without relying on another dataset/model issue.",
+    "references": [
+      "sen2fire",
+      "segformer",
+      "transformers",
+      "ort"
+    ],
+    "requirements": [
+      "Select a SegFormer variant (a small B0 baseline is suitable) and document architecture, parameter count, expected memory and input-size behavior.",
+      "Implement independent public dataset preparation, event/geographic splits, channel mapping, nodata-aware transforms and training-only normalization.",
+      "Adapt patch embedding/input channels for required spectral bands; document initialization and any external implementation/pretrained-weight licenses.",
+      "Implement reproducible configurable training/validation/checkpoints and pixel-level inference with explicit resize/interpolation/class/nodata semantics.",
+      "Evaluate held-out precision, recall, F1, IoU and Dice using valid pixels and declare threshold and class averaging.",
+      "Measure model size, CPU latency and process memory; report any FLOP estimates separately from measured latency and discuss edge/space suitability without claiming flight qualification.",
+      "Export ONNX where supported and validate CPU predictions against native inference with explicit tolerances or reproducible documented limitations.",
+      "Deliver complete config, isolated dependency manifests, synthetic tests/examples, model metadata and a model card."
+    ],
+    "tests": "Construct a tiny random-initialized variant for offline CPU train/evaluate/predict tests. Cover multispectral patch embedding, non-square inputs/resizing, ignored classes/nodata, checkpoint reload and supported ONNX export parity. No Hugging Face downloads during standard tests.",
+    "outscope": "A mandatory shared Transformer framework, other architectures, foundation-model pretraining and emergency-response deployment.",
+    "draft": "docs/contribution-issues/04-segformer-segmentation.md",
+    "marker": "<!-- eo-models-contribution:segformer-segmentation -->"
+  },
+  {
+    "key": "thermal-detection",
+    "title": "Implement thermal wildfire detection",
+    "path": "models/wildfire/thermal-detection",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "thermal",
+      "edge-computing",
+      "advanced"
+    ],
+    "motivation": "Thermal observations can reveal active-fire anomalies under conditions where optical appearance is ambiguous, but calibration, invalid pixels and false alarms must be explicit.",
+    "objective": "Deliver an independent thermal-IR detection pipeline from public observations to hotspot/confidence outputs and evaluated resource requirements.",
+    "dataset": "NASA VNP02IMG is a verified public thermal/radiance product candidate and FIRMS offers active-fire observations for contextual comparison, not independent ground truth. A complete paired radiance/independent-validation dataset and its precise product rights have not been verified here: select/version one, verify NASA product-use/citation terms and document licensing/access before real evaluation. Local synthetic arrays enable immediate implementation.",
+    "references": [
+      "viirs",
+      "firms",
+      "thermalpaper"
+    ],
+    "requirements": [
+      "Select a public thermal EO dataset and appropriate reference labels; document radiance/brightness-temperature units, calibration, spectral response, geolocation and spatial resolution.",
+      "Implement independent local loading/preparation; remote acquisition is optional and must be mocked in standard tests. Document access credentials for optional real runs without bundling them.",
+      "Implement a justified thermal anomaly or active-fire method with configurable contextual background handling and calibrated/explicitly heuristic confidence.",
+      "Handle invalid/saturated observations, cloud/quality masks, sensor nodata, background temperature variation and uncertainty; missing pixels must not silently become negatives.",
+      "Produce hotspots with pixel/geographic coordinates, timestamp, sensor, confidence and documented detection threshold; preserve geospatial metadata.",
+      "Evaluate precision/recall/F1, false-alarm rate and matching tolerance against suitable independently documented reference observations; identify label dependence.",
+      "Measure artifact/method size, inference latency and process memory under documented CPU conditions; unsupported metrics remain unavailable.",
+      "Provide its own adapters, transforms, configuration, executable inference/evaluation, optional learned training if applicable, manifests, metadata/model card and synthetic example. A contextual detector may justify a non-learned fit/configuration stage."
+    ],
+    "tests": "Generate temperature/radiance arrays with known injected hotspots, gradients, missing/cloud/saturated pixels and varying backgrounds. Test absent anomalies, all-invalid windows, confidence ranges, timestamps/coordinates and deterministic output. Mock acquisition; no fusion contribution or physical sensor required.",
+    "outscope": "Depending on optical-thermal fusion, treating FIRMS-derived labels as independent truth, emergency alerting or claiming sensor precision beyond native resolution.",
+    "draft": "docs/contribution-issues/05-thermal-detection.md",
+    "marker": "<!-- eo-models-contribution:thermal-detection -->"
+  },
+  {
+    "key": "optical-thermal-fusion",
+    "title": "Implement optical and thermal wildfire detection through multisensor fusion",
+    "path": "models/wildfire/optical-thermal-fusion",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "multispectral",
+      "thermal",
+      "data-fusion",
+      "pytorch",
+      "advanced"
+    ],
+    "motivation": "Complementary optical and thermal information may reduce ambiguity, but temporal offsets, resolutions and modality-specific errors require independent evaluation.",
+    "objective": "Deliver a complete standalone optical/thermal detector including observation preparation, alignment, fusion training, evaluation, inference and unimodal baselines.",
+    "dataset": "Copernicus Sentinel data and NASA VIIRS thermal products are public candidate sources. Copernicus publishes terms and NASA publishes VNP02IMG/FIRMS product access information. An aligned optical/thermal wildfire benchmark with compatible licenses has not been verified here: choosing paired products/labels, verifying each product\u2019s rights and documenting temporal/spatial compatibility are part of this contribution. Never reinterpret Sentinel-2 SWIR or Sentinel-5P aerosol as thermal IR.",
+    "references": [
+      "copernicus",
+      "viirs",
+      "firms",
+      "rasterio"
+    ],
+    "requirements": [
+      "Select/version compatible public optical and thermal products and suitable wildfire references; record code/data/weight licenses, sensor bands, timestamps, grids and calibration units.",
+      "Implement both independent local/acquisition preparation adapters using established libraries such as Rasterio/GDAL; no eo-toolkit or another model adapter is allowed.",
+      "Implement configurable spatial reprojection/resampling and temporal matching, documenting reference grid, interpolation, offsets, tolerances and coarse thermal footprint uncertainty.",
+      "Implement a justified fusion architecture and configurable seeded training/validation/checkpointing using leakage-resistant geographic/event/temporal splits.",
+      "Provide inference outputs with documented classification/segmentation/hotspot semantics, confidence, geospatial metadata and explicit missing-modality/nodata policy.",
+      "Train/evaluate optical-only and thermal-only baselines inside this directory under the same splits and compare with fusion; do not consume separate model issues.",
+      "Evaluate precision/recall/F1 and appropriate spatial metrics, and measure model size, latency and memory; separate scientific conclusions from synthetic checks.",
+      "Supply configuration, training/inference manifests, metadata, model card, optional portable export with parity when supported and a complete synthetic multisensor example."
+    ],
+    "tests": "Create synthetic mismatched-resolution rasters with known CRS transforms/times. Check alignment, matching thresholds, missing modality, cloud/nodata, registration offsets, train/evaluate/infer and unimodal ablations. Mock remote calls; real acquisition/accuracy is optional and documented.",
+    "outscope": "Shared multisensor platform, other model dependencies, scheduling, proprietary fusion services and claiming resampling creates new thermal spatial information.",
+    "draft": "docs/contribution-issues/06-optical-thermal-fusion.md",
+    "marker": "<!-- eo-models-contribution:optical-thermal-fusion -->"
+  },
+  {
+    "key": "burned-area-segmentation",
+    "title": "Implement burned-area segmentation",
+    "path": "models/wildfire/burned-area-segmentation",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "advanced"
+    ],
+    "motivation": "Mapping previously burned land supports impact analysis and vegetation monitoring and must be distinguished from active-fire detection.",
+    "objective": "Deliver an independent pre/post-fire change-detection or segmentation pipeline producing evaluated burned-area masks.",
+    "dataset": "The provider HLS Burn Scars card declares CC-BY-4.0 and multispectral scenes/masks, including missing-data labels. It does not establish that every sample includes a pre-fire paired image. Select/version suitable pre/post-fire observations independently, verify derived licenses and preserve pairing provenance rather than assuming those pairs are supplied.",
+    "references": [
+      "hls",
+      "copernicus",
+      "rasterio",
+      "unet"
+    ],
+    "requirements": [
+      "Implement independent dataset preparation for suitable pre-fire and post-fire multispectral observations; document licensing, timestamps, pairing and regional/event split isolation.",
+      "Preserve band order, reflectance normalization, geospatial grid/CRS and nodata masks; align paired observations with declared tolerances and interpolation.",
+      "Implement a justified change-detection or segmentation architecture and independent configurable seeded training, validation and checkpoints.",
+      "Predict burned-area probabilities and masks; clearly distinguish historical burn scars from active-fire probabilities and define missing-data values.",
+      "Write georeferenced masks where source geometry exists and document extent/grid consistency; support individual patch inference without another inference contribution.",
+      "Evaluate valid-pixel precision, recall, F1, IoU/Dice and spatial errors; disclose cloud coverage, temporal lag, label uncertainty and leakage risks.",
+      "Report model size and illustrative CPU latency/memory with actual methodology; portable export/parity where supported.",
+      "Provide complete local adapters/transforms/config, separated requirements, model/dataset metadata, synthetic examples/tests and a model card."
+    ],
+    "tests": "Generate pre/post multichannel arrays and small georeferenced fixtures with known changed areas, no-change regions, nodata/cloud masks and temporal offsets. Test alignment, spatial output metadata, train/evaluate/infer, reload and supported export parity.",
+    "outscope": "Active-fire detection, consuming another U-Net implementation, broad recovery monitoring platforms and unvalidated high-resolution ground-truth claims.",
+    "draft": "docs/contribution-issues/07-burned-area-segmentation.md",
+    "marker": "<!-- eo-models-contribution:burned-area-segmentation -->"
+  },
+  {
+    "key": "spread-forecasting",
+    "title": "Implement wildfire spread forecasting",
+    "path": "models/wildfire/spread-forecasting",
+    "kind": "model",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "forecasting",
+      "multispectral",
+      "pytorch",
+      "advanced"
+    ],
+    "motivation": "A reproducible temporal baseline enables research on spread prediction and uncertainty without implying operational readiness for emergency response.",
+    "objective": "Deliver an independently executable research baseline with explicit horizons, temporal preparation, training, evaluation and spread probability inference.",
+    "dataset": "WildfireSpreadTS is publicly downloadable from Zenodo under CC-BY-4.0. Its original experiment code is MIT. Inspect product/feature definitions and correction notices; independently implement the local adapter and preprocessing, without importing another contribution. No real-data download belongs in standard tests.",
+    "references": [
+      "temporal",
+      "temporalcode"
+    ],
+    "requirements": [
+      "Version a public temporal wildfire dataset, document licensing/citations, acquisition dates, history length, observation cadence and native resolution.",
+      "Implement temporal sequences and leakage-resistant event/geographic/time splits; no future observations, target-derived normalization or test-region leakage is permitted.",
+      "Incorporate historical fire maps and optionally weather/vegetation/terrain with explicit feature units, availability at forecast issue time, missing values and angular encoding.",
+      "Implement an appropriate configurable temporal forecasting architecture, seeded training/validation/checkpoints and independent evaluation/inference.",
+      "Define at least one explicit forecast horizon and a configurable horizon set where labels support it; produce georeferenced or grid-referenced per-horizon spread probabilities.",
+      "Compare against simple persistence/no-spread baselines for every supported horizon using AP/PR and IoU/F1 or justified spatial/probabilistic metrics with calibration/uncertainty discussion.",
+      "Document label noise, temporal aggregation, weather uncertainty and geographic generalization; state that the baseline is not operationally validated emergency response software.",
+      "Include complete configuration, isolated train/infer requirements, metadata with temporal layouts/horizon semantics, model card, resource report and synthetic temporal end-to-end example."
+    ],
+    "tests": "Generate short sequences with known moving fronts, irregular/missing timestamps and static/dynamic covariates. Assert no future leakage, sequence boundaries, independent event splits, explicit horizon alignment and probability ranges. Train/evaluate/infer on CPU with deterministic seeds; checkpoint/export parity where supported.",
+    "outscope": "Operational spread dispatch, satellite scheduling, weather forecasting services, other model/dataset dependencies and claiming validated emergency response behavior.",
+    "draft": "docs/contribution-issues/08-spread-forecasting.md",
+    "marker": "<!-- eo-models-contribution:spread-forecasting -->"
+  },
+  {
+    "key": "viirs-weak-labeling",
+    "title": "Implement wildfire dataset generation using VIIRS observations",
+    "path": "datasets/wildfire/viirs-weak-labeling",
+    "kind": "dataset",
+    "milestone": "Wildfire Datasets",
+    "labels": [
+      "dataset",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "multispectral",
+      "thermal",
+      "data-fusion",
+      "advanced"
+    ],
+    "motivation": "Weak fire observations can support EO training datasets only when matching uncertainty, native footprint and split leakage are documented.",
+    "objective": "Deliver an independently executable VIIRS-to-higher-resolution-imagery preparation pipeline with explicit unknown/uncertain labels and reproducible dataset metadata.",
+    "dataset": "NASA FIRMS offers public VIIRS active-fire archive observations, with optional account/email access. Copernicus Sentinel imagery is a candidate optical source with published terms. Exact selected product licenses/citations and redistribution rights must be recorded before real data are redistributed; NASA access is not a CC license grant. Offline local files and mocked acquisition are the default development route.",
+    "references": [
+      "firms",
+      "thermalpaper",
+      "copernicus",
+      "rasterio"
+    ],
+    "requirements": [
+      "Load or optionally retrieve versioned public VIIRS hotspot observations and suitable independent optical imagery; retain source IDs, timestamps, sensors, confidence/quality and provenance.",
+      "Implement configurable spatial and temporal association with explicit CRS, units, footprint uncertainty and native resolution differences using established third-party libraries.",
+      "Generate weak image-level classification labels and/or pixel supervision with explicit uncertain/unknown/ignored states; no hotspot point is an exact high-resolution fire perimeter.",
+      "Prevent missing observations, clouds and non-overpasses from becoming trusted negative labels; expose thresholds and ambiguity policies in config.",
+      "Implement geographically and temporally separated train/validation/test manifests with event-group isolation and deterministic split rules.",
+      "Produce standard files such as GeoTIFF/NPZ/GeoJSON/CSV and validated DatasetMetadata containing source/license, bands/resolution, date/geographic coverage, label/split methodology, limitations and citations.",
+      "Report sample counts, class/unknown distribution, matching lags/distances and quality exclusions; document how to audit/reproduce generated labels.",
+      "Deliver acquire/prepare/validate/dataset APIs/commands, own requirements/config, metadata, examples and mock-based tests; no other LeoTrek repository is required."
+    ],
+    "tests": "Mock acquisition and generate synthetic optical grids/hotspot tables. Cover spatial/temporal tolerance boundaries, timezone conversion, CRS differences, duplicate points, clouds/nodata, no-overpass unknowns and deterministic leak-free event splits. No API keys, satellite downloads or model contributions in tests.",
+    "outscope": "A universal acquisition platform, model training, hard high-resolution perimeters, proprietary catalog integration and depending on eo-toolkit.",
+    "draft": "docs/contribution-issues/09-viirs-weak-labeling.md",
+    "marker": "<!-- eo-models-contribution:viirs-weak-labeling -->"
+  },
+  {
+    "key": "quantization",
+    "title": "Implement a model quantization toolkit",
+    "path": "optimization/quantization",
+    "kind": "optimization",
+    "milestone": "Model Optimization",
+    "labels": [
+      "optimization",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "quantization",
+      "onnx",
+      "energy-efficiency",
+      "edge-computing",
+      "intermediate"
+    ],
+    "motivation": "Precision reduction can reduce artifact and runtime costs, but benefits and accuracy loss depend on calibration, operators and execution hardware.",
+    "objective": "Deliver a standalone FP32/FP16/INT8 quantization, validation and measurement toolkit using its own already available reference model.",
+    "dataset": "Generate a tiny original seeded model and calibration/evaluation data within this directory (prepared under the contribution\u2019s code license). This is the required offline baseline and avoids external-weight licensing or unfinished-model dependencies. Optional public models need a pinned version, license, hash and redistribution review.",
+    "references": [
+      "quant",
+      "ort"
+    ],
+    "requirements": [
+      "Create or select an independently available reference model; include its generator/local fixture and unoptimized FP32 inference without importing another repository contribution.",
+      "Implement applicable FP16 conversion and INT8 post-training quantization with explicit static/dynamic strategy, operator coverage and representative calibration protocol.",
+      "Separate calibration from held-out accuracy evaluation, preserve input/band/layout semantics and save effective configuration/seeds/artifact hashes.",
+      "Validate native/optimized outputs, finite/probability constraints and numerical tolerances; report unsupported conversions/providers without silently falling back.",
+      "Compare original/optimized artifact bytes, measured latency and process/accelerator memory on the same documented device, input shape, batch and thread settings.",
+      "Measure task quality/accuracy degradation on a suitable dataset; synthetic agreement and real-world EO quality must be reported separately.",
+      "Document where FP16/INT8 kernels are available and that a smaller artifact need not be faster; CPU support is mandatory for supported baseline operations.",
+      "Export comparison records using BenchmarkMetadata, including methods/warmups/iterations/precision/digests, with unavailable energy metrics left null; deliver optimize/evaluate/benchmark commands, local manifests/config/tests/results/docs."
+    ],
+    "tests": "Run seeded small-model FP32 and INT8 paths offline on CPU; test representative calibration separation, artifact reload, output tolerances, unsupported FP16 providers, malformed inputs and metadata validation. Hardware-specific comparisons are opt-in and never required for tests.",
+    "outscope": "Implementing a wildfire model, depending on another issue\u2019s trained weights, training a common model library, Jetson-only engine infrastructure and universal speedup promises.",
+    "draft": "docs/contribution-issues/10-quantization.md",
+    "marker": "<!-- eo-models-contribution:quantization -->"
+  },
+  {
+    "key": "pruning",
+    "title": "Implement a model pruning toolkit",
+    "path": "optimization/pruning",
+    "kind": "optimization",
+    "milestone": "Model Optimization",
+    "labels": [
+      "optimization",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "pruning",
+      "pytorch",
+      "energy-efficiency",
+      "edge-computing",
+      "advanced"
+    ],
+    "motivation": "Structured pruning may reduce dense execution costs, but parameter sparsity and operation counts alone do not demonstrate faster EO inference.",
+    "objective": "Deliver a complete standalone structured pruning, optional fine-tuning, quality evaluation and measured resource comparison pipeline.",
+    "dataset": "Provide an original small locally generated network and synthetic train/evaluation data with explicit code/artifact licensing. It must run without downloading weights or consuming any other issue. Optional public reference models require verified licenses, versioned source and hashes.",
+    "references": [
+      "prune",
+      "prunepaper"
+    ],
+    "requirements": [
+      "Implement an independently available/generated reference model and local adapter, preprocessing, baseline quality evaluation and inference.",
+      "Implement configurable structured channel/filter pruning ratios and eligibility rules, including consistency of downstream shapes and dependent layers.",
+      "Materialize smaller executable dense structures where claimed, rather than presenting zeroed masks as parameter/storage or latency reductions.",
+      "Support optional seeded fine-tuning with independent config/data, checkpoints and comparison against the unpruned model under identical splits.",
+      "Compare prediction quality, actual parameter counts, serialized artifact bytes and estimated operations separately from measured latency.",
+      "Measure CPU latency and peak process memory with matched shapes/batch/warmups/threads; state kernels/hardware where theoretical savings fail to produce speedups.",
+      "Export independently loadable pruned artifacts plus model metadata and standardized benchmark records with real hashes and unavailable measurements marked null.",
+      "Provide optimize/evaluate/benchmark commands, own requirements/config, reproducible examples/tests and results documenting pruning/fine-tuning tradeoffs."
+    ],
+    "tests": "Prune a small generated network at zero and nonzero ratios, test invalid/extreme ratios, channel connectivity/shape invariants, checkpoint reload, optional fine-tuning and prediction/resource record consistency. Tests must not require GPU, public downloads or another model issue.",
+    "outscope": "Unstructured sparsity as a substitute for structured pruning, modifying other model architectures, hardware-specific compilers, production training infrastructure and claiming FLOP reductions are measured speedups.",
+    "draft": "docs/contribution-issues/11-pruning.md",
+    "marker": "<!-- eo-models-contribution:pruning -->"
+  },
+  {
+    "key": "knowledge-distillation",
+    "title": "Implement a knowledge distillation toolkit",
+    "path": "optimization/knowledge-distillation",
+    "kind": "optimization",
+    "milestone": "Model Optimization",
+    "labels": [
+      "optimization",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "knowledge-distillation",
+      "pytorch",
+      "energy-efficiency",
+      "edge-computing",
+      "advanced"
+    ],
+    "motivation": "Teacher-student learning can transfer quality into smaller inference models, but must be compared with the same student trained without distillation.",
+    "objective": "Deliver a standalone teacher/student training, distillation, evaluation and inference-size/latency comparison pipeline.",
+    "dataset": "Generate independent original teacher/student architectures and synthetic examples locally with explicit licenses. Train the teacher within this contribution or provide deterministic reproducible parameters. Optional public teachers require separately verified code/weight/data licenses; no repository model is a prerequisite.",
+    "references": [
+      "distill"
+    ],
+    "requirements": [
+      "Supply teacher and smaller student models, independent data preparation/transforms, labels, training/evaluation and inference code within the directory.",
+      "Implement configurable soft-target/ground-truth loss weighting and temperature; document temperature scaling (including any T-squared factor) and numerical stability.",
+      "Keep teacher parameters frozen/eval during distillation; handle logits/class ordering and any feature matching with explicit dimensional compatibility.",
+      "Train a baseline student without distillation under identical splits, seeds, optimizer/data budget and report both student results plus teacher quality.",
+      "Compare accuracy/task metrics and prediction calibration or justified quality metrics on held-out data; do not claim synthetic improvements establish wildfire skill.",
+      "Measure standalone student/teacher artifact size and CPU inference latency under recorded batch/thread/warmup conditions; inference cannot require teacher/training imports.",
+      "Export teacher/student artifacts where supported, real digests, validated model/benchmark metadata and effective training configurations.",
+      "Provide own requirements, train/optimize/evaluate/benchmark commands, reproducible examples, tests and limitations including teacher bias and additional training cost."
+    ],
+    "tests": "Generate tiny teacher/student datasets, run CPU teacher/student/distillation training, verify temperature/weight edge cases, zero teacher gradients, class mismatch failures, finite loss, reproducibility and inference reload without teacher. Report no assumed accuracy improvement when measurements do not show one.",
+    "outscope": "Depending on another teacher/model/trainer issue, teacher model scraping, private weights, shared centralized training infrastructure and automatic model selection.",
+    "draft": "docs/contribution-issues/12-knowledge-distillation.md",
+    "marker": "<!-- eo-models-contribution:knowledge-distillation -->"
+  },
+  {
+    "key": "memory-efficient-inference",
+    "title": "Implement memory-efficient EO inference",
+    "path": "inference/memory-efficient-inference",
+    "kind": "inference",
+    "milestone": "Edge Inference",
+    "labels": [
+      "inference",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "onnx",
+      "multispectral",
+      "edge-computing",
+      "space-computing",
+      "advanced"
+    ],
+    "motivation": "Large EO rasters exceed edge/space-device RAM, requiring bounded input/output processing and auditable geospatial reconstruction.",
+    "objective": "Deliver an independent windowed ONNX raster inference pipeline with bounded memory, overlap handling and reproducible full/tiled comparisons.",
+    "dataset": "Generate an original tiny ONNX segmentation/identity model and synthetic georeferenced raster fixtures locally; no external satellite data or weights are needed. License generated artifacts under the contribution\u2019s declared code license. Optional public models need independently verified licenses and hashes.",
+    "references": [
+      "rasterio",
+      "ort"
+    ],
+    "requirements": [
+      "Supply its own synthetic/public ONNX reference model, ONNX Runtime CPU execution setup and isolated inference/test dependencies.",
+      "Implement window-based Rasterio/GDAL reads with configurable tile width/height, overlap/halo, batch size and explicit maximum buffered tiles.",
+      "Never read the full input or allocate full-sized in-memory output/accumulator during selected windowed execution; write outputs incrementally or use bounded disk-backed accumulation.",
+      "Document edge padding, valid-core cropping/blending, model receptive-field effects and per-tile normalization; preserve ordered channels, dtype and input conventions.",
+      "Handle nodata/valid masks and preserve CRS, affine transform, dimensions, bounds/resolution and output class encoding in reconstructed segmentation products.",
+      "Provide deterministic overlap merging and progress/error handling; close datasets/sessions and account for Rasterio block/cache and prefetch costs.",
+      "Measure latency and peak process memory against full-image inference on suitable small inputs; test that increasing raster area at fixed tile/batch does not imply full-raster RAM allocation.",
+      "Export validated model/benchmark metadata, configs, inference/benchmark commands, examples/tests and documented memory/performance tradeoffs."
+    ],
+    "tests": "Generate rasters larger than several tiles with non-divisible edges, overlaps, rotated transforms where supported and nodata islands. Assert windowed reads, bounded batch/buffers, correct coverage/grid reconstruction and full/tiled parity for a local model with known receptive field. Isolate memory tests and tolerances for allocator/cache noise.",
+    "outscope": "eo-toolkit dependency, requiring any wildfire model issue, distributed/split execution, global raster preprocessing framework and automatic hardware placement.",
+    "draft": "docs/contribution-issues/13-memory-efficient-inference.md",
+    "marker": "<!-- eo-models-contribution:memory-efficient-inference -->"
+  },
+  {
+    "key": "jetson-optimization",
+    "title": "Implement NVIDIA Jetson inference optimization",
+    "path": "inference/jetson-optimization",
+    "kind": "inference",
+    "milestone": "Edge Inference",
+    "labels": [
+      "inference",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "onnx",
+      "tensorrt",
+      "nvidia-jetson",
+      "energy-efficiency",
+      "edge-computing",
+      "advanced"
+    ],
+    "motivation": "Jetson acceleration needs device/version-specific validation and measured runtime costs without forcing GPU dependencies onto CPU contributors.",
+    "objective": "Deliver an independently executable TensorRT inference/optimization toolkit with a local reference model, CPU/mocked tests and opt-in real Jetson measurement.",
+    "dataset": "Generate an original small ONNX model plus representative calibration/test inputs inside this directory. This path has no weight redistribution issues or external contribution prerequisites. Optional public models need separately reviewed licenses, source/version and checksums.",
+    "references": [
+      "trt",
+      "jetson",
+      "ort"
+    ],
+    "requirements": [
+      "Provide a local synthetic/public ONNX model and an appropriate CPU ONNX Runtime or native TensorRT FP32 baseline; do not consume quantization/benchmark contributions.",
+      "Implement TensorRT engine build/load/inference, supported FP32/FP16/INT8 configurations and required representative calibration/explicit quantization within this directory.",
+      "Detect device, compute capability, JetPack/TensorRT/CUDA compatibility and provider availability; document exact tested version combinations and engine portability restrictions.",
+      "Validate shape/batch/precision compatibility and output parity against the chosen baseline; report unsupported precision rather than silently changing it.",
+      "Implement synchronized warmup/repeated latency and throughput measurement, including allocations/transfers as explicitly documented and idempotent resource cleanup.",
+      "Measure process/accelerator memory and power/energy when suitable counters/instrumentation exist; declare whole-board/GPU boundaries, sampling/source/units and estimates separately.",
+      "Record power mode, clocks, temperature/throttling, software/hardware settings, artifact/engine hashes and standardized benchmark records; no invented unavailable metrics.",
+      "Separate CPU-safe requirements from optional Jetson/TensorRT dependencies; never install drivers/CUDA automatically. Deliver inference/benchmark/config/docs/examples/tests/results with optional physical validation instructions."
+    ],
+    "tests": "Use dependency-injected/mock TensorRT/device/power APIs for ordinary CPU tests of engine config, unsupported devices, precision routing, shapes, errors and cleanup. Include an independently generated ONNX CPU smoke path. Physical Jetson parity/performance tests are explicitly marked hardware and run only on opted-in devices.",
+    "outscope": "Automatic JetPack/driver installation, requiring physical Jetson for standard tests, other issue dependencies, cross-device scheduling and claiming unmeasured device speedups.",
+    "draft": "docs/contribution-issues/14-jetson-optimization.md",
+    "marker": "<!-- eo-models-contribution:jetson-optimization -->"
+  },
+  {
+    "key": "cross-platform-inference",
+    "title": "Implement cross-platform AI inference benchmarking",
+    "path": "benchmarks/cross-platform-inference",
+    "kind": "benchmark",
+    "milestone": "Hardware Benchmarking",
+    "labels": [
+      "benchmark",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "onnx",
+      "raspberry-pi",
+      "nvidia-jetson",
+      "energy-efficiency",
+      "edge-computing",
+      "space-computing",
+      "advanced"
+    ],
+    "motivation": "Comparable resource measurements across heterogeneous EO compute targets need a common record and transparent methodology, not guessed metrics or runtime-specific assumptions.",
+    "objective": "Deliver a standalone benchmark suite for Raspberry Pi, Jetson, AMD64 CPUs and optional GPU workstations using independently available reference models.",
+    "dataset": "Generate original tiny ONNX models and deterministic input arrays locally as the required offline baseline. No other model, TensorRT or quantization issue is required. Optional public reference models must have verified code/weight licenses, immutable versions and SHA-256 digests.",
+    "references": [
+      "ort",
+      "jetson"
+    ],
+    "requirements": [
+      "Support at least CPU ONNX Runtime with explicit provider selection; GPU/vendor providers are optional adapters inside this directory with independently declared requirements.",
+      "Offer independent benchmark commands and configurable input shape/layout, concrete batch sizes, warmups, measured iterations and thread settings; validate model input compatibility.",
+      "Measure mean, median, P95 latency and throughput with documented synchronous timing and accelerator synchronization when relevant; distinguish inference-only from end-to-end boundaries.",
+      "Measure peak process RAM and CPU utilization using a documented sampler/scope; distinguish peak observation from allocation size and normalize CPU percentage explicitly.",
+      "Collect accelerator memory/utilization when supported, and power/energy only with suitable instrumentation/counters; retain unavailable metrics as null with explanation.",
+      "Capture hardware identifier, CPU architecture/model, accelerator, available memory, OS/backend versions, precision, thermal/power/clock state, artifact checksum and aware timestamp.",
+      "Export validated BenchmarkMetadata JSON records including units, energy source/boundaries/measured-or-estimated kind, repetitions and methodology; produce comparison tables without claiming incomparable runs are equivalent.",
+      "Document separate clean installations for Raspberry Pi/Jetson/AMD64/GPU hosts, no automatic drivers and no dependency on TensorRT/quantization/wildfire contributions; deliver benchmark/hardware/metrics/config/docs/examples/tests/results."
+    ],
+    "tests": "Benchmark a generated tiny ONNX CPU model offline. Test statistics against known synthetic timing arrays, percentile/throughput units, invalid iterations/batch/shapes, unavailable sensors/counters, mocked heterogeneous hardware inventories and JSON validation. Physical platform comparisons are optional hardware-marked runs with actual raw results and provenance.",
+    "outscope": "A universal hardware orchestration service, reliance on another benchmark/runtime issue, driver installation, theoretical energy substituted for measurement and flight certification.",
+    "draft": "docs/contribution-issues/15-cross-platform-inference.md",
+    "marker": "<!-- eo-models-contribution:cross-platform-inference -->"
+  }
+]

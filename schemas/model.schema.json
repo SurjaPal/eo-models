@@ -1,0 +1,439 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "minLength": 1,
+          "title": "Location",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "format": {
+          "minLength": 1,
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "location",
+        "sha256",
+        "format"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "ClassDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minimum": 0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ],
+      "title": "ClassDefinition",
+      "type": "object"
+    },
+    "DatasetReference": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "location": {
+          "minLength": 1,
+          "title": "Location",
+          "type": "string"
+        },
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "location",
+        "license"
+      ],
+      "title": "DatasetReference",
+      "type": "object"
+    },
+    "InputSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "sensor": {
+          "minLength": 1,
+          "title": "Sensor",
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "optical",
+            "multispectral",
+            "thermal",
+            "radar",
+            "multimodal",
+            "synthetic"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "bands": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Bands",
+          "type": "array"
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Shape",
+          "type": "array"
+        },
+        "dtype": {
+          "enum": [
+            "float32",
+            "float16",
+            "float64",
+            "int8",
+            "uint8",
+            "int32",
+            "int64"
+          ],
+          "title": "Dtype",
+          "type": "string"
+        },
+        "layout": {
+          "minLength": 1,
+          "title": "Layout",
+          "type": "string"
+        },
+        "channel_axis": {
+          "minimum": 0,
+          "title": "Channel Axis",
+          "type": "integer"
+        },
+        "normalization": {
+          "$ref": "#/$defs/Normalization"
+        }
+      },
+      "required": [
+        "sensor",
+        "modality",
+        "bands",
+        "shape",
+        "dtype",
+        "layout",
+        "channel_axis",
+        "normalization"
+      ],
+      "title": "InputSpec",
+      "type": "object"
+    },
+    "Normalization": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "none",
+            "scale_offset",
+            "standardize",
+            "custom"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "method",
+        "description"
+      ],
+      "title": "Normalization",
+      "type": "object"
+    },
+    "OutputSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Shape",
+          "type": "array"
+        },
+        "format": {
+          "minLength": 1,
+          "title": "Format",
+          "type": "string"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layout"
+        },
+        "semantics": {
+          "minLength": 1,
+          "title": "Semantics",
+          "type": "string"
+        },
+        "classes": {
+          "items": {
+            "$ref": "#/$defs/ClassDefinition"
+          },
+          "title": "Classes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "shape",
+        "format",
+        "semantics",
+        "classes"
+      ],
+      "title": "OutputSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "identifier": {
+      "minLength": 1,
+      "title": "Identifier",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "architecture": {
+      "minLength": 1,
+      "title": "Architecture",
+      "type": "string"
+    },
+    "application_domain": {
+      "minLength": 1,
+      "title": "Application Domain",
+      "type": "string"
+    },
+    "task": {
+      "enum": [
+        "classification",
+        "object_detection",
+        "semantic_segmentation",
+        "regression",
+        "forecasting"
+      ],
+      "title": "Task",
+      "type": "string"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "training_datasets": {
+      "items": {
+        "$ref": "#/$defs/DatasetReference"
+      },
+      "title": "Training Datasets",
+      "type": "array"
+    },
+    "artifact": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "input": {
+      "$ref": "#/$defs/InputSpec"
+    },
+    "output": {
+      "$ref": "#/$defs/OutputSpec"
+    },
+    "supported_backends": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Supported Backends",
+      "type": "array"
+    },
+    "hardware_architectures": {
+      "items": {
+        "enum": [
+          "arm64",
+          "amd64"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Hardware Architectures",
+      "type": "array"
+    },
+    "precisions": {
+      "items": {
+        "enum": [
+          "float32",
+          "float16",
+          "float64",
+          "int8",
+          "uint8",
+          "int32",
+          "int64"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Precisions",
+      "type": "array"
+    },
+    "evaluation_metrics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Evaluation Metrics",
+      "type": "object"
+    },
+    "benchmark_references": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Benchmark References",
+      "type": "array"
+    },
+    "known_limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Known Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "identifier",
+    "name",
+    "version",
+    "architecture",
+    "application_domain",
+    "task",
+    "description",
+    "license",
+    "training_datasets",
+    "artifact",
+    "input",
+    "output",
+    "supported_backends",
+    "hardware_architectures",
+    "precisions",
+    "benchmark_references",
+    "known_limitations"
+  ],
+  "title": "ModelMetadata",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

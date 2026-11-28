@@ -1,0 +1,17 @@
+{
+  "python": "3.13",
+  "requirements": [
+    "requirements-train.txt",
+    "requirements-test.txt",
+    "requirements-export.txt"
+  ],
+  "install_project": true,
+  "test_paths": [
+    "tests"
+  ],
+  "smoke": [
+    "eo-reference",
+    "--output-dir",
+    "results/ci"
+  ]
+}

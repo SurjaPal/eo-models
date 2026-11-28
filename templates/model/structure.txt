@@ -1,0 +1,17 @@
+model.py
+dataset.py
+transforms.py
+train.py
+evaluate.py
+predict.py
+export.py
+config.yaml
+metadata.yaml
+requirements-train.txt
+requirements-inference.txt
+model-card.md
+README.md
+examples/
+tests/
+results/
+ci.json
