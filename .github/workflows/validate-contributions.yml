@@ -1,0 +1,53 @@
+name: Independent contributions
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.changed.outputs.matrix }}
+      has_changes: ${{ steps.changed.outputs.has_changes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python - <<'PYCODE'
+          import json, os, subprocess
+          result = subprocess.check_output([
+              'python', 'scripts/contributions.py', '--base', os.environ['BASE_SHA'],
+              '--head', os.environ['HEAD_SHA']], text=True).strip()
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix=' + result + '\n')
+              output.write('has_changes=' + str(bool(json.loads(result)['include'])).lower() + '\n')
+          PYCODE
+  contribution:
+    needs: detect
+    if: needs.detect.outputs.has_changes == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.detect.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run only this contribution in an isolated environment
+        env:
+          CONTRIBUTION_PATH: ${{ matrix.path }}
+        run: python scripts/contributions.py --run "$CONTRIBUTION_PATH"

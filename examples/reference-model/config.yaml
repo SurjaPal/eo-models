@@ -1,0 +1,5 @@
+seed: 7
+train_samples: 64
+evaluation_samples: 32
+steps: 100
+learning_rate: 0.5

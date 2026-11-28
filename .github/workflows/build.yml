@@ -1,0 +1,31 @@
+name: Build and minimal installation
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build
+      - run: python -m build
+      - run: python -m venv /tmp/minimal
+      - run: /tmp/minimal/bin/python -m pip install dist/*.whl
+      - run: /tmp/minimal/bin/python -c "import importlib.util as u; assert all(u.find_spec(m) is None for m in ['torch', 'tensorflow', 'onnx', 'onnxruntime', 'tensorrt'])"
+      - run: /tmp/minimal/bin/eo-models --help
+      - run: /tmp/minimal/bin/eo-models --version
+      - run: /tmp/minimal/bin/eo-models model validate tests/fixtures/model.yaml
+      - run: /tmp/minimal/bin/eo-models dataset validate tests/fixtures/dataset.yaml
+      - run: /tmp/minimal/bin/eo-models benchmark validate tests/fixtures/benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/*

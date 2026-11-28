@@ -1,0 +1,17 @@
+# Contribution title
+
+Status and linked issue. Intended applications and limitations.
+
+## Installation
+
+Exact clean virtualenv and local dependency commands; CPU-only path first.
+
+## Reproduce
+
+Commands to prepare synthetic data, execute every stage, validate metadata and run tests.
+Document parameters, seeds, formats, band order, normalization, outputs and public APIs.
+
+## Results and provenance
+
+Separate synthetic checks from real evaluation. Record versions, checksums, licenses,
+citations, measurement methodology and unmeasured metrics. Describe known limitations.

@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "AcquisitionDates": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "AcquisitionDates",
+      "type": "object"
+    },
+    "GeographicCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "crs": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crs"
+        },
+        "bounds": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bounds"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "GeographicCoverage",
+      "type": "object"
+    },
+    "SpatialResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "exclusiveMinimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "exclusiveMinimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "unit",
+        "description"
+      ],
+      "title": "SpatialResolution",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "identifier": {
+      "minLength": 1,
+      "title": "Identifier",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "source_url": {
+      "pattern": "^https?://[^\\s]+$",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "sensor": {
+      "minLength": 1,
+      "title": "Sensor",
+      "type": "string"
+    },
+    "acquisition_dates": {
+      "$ref": "#/$defs/AcquisitionDates"
+    },
+    "geographic_coverage": {
+      "$ref": "#/$defs/GeographicCoverage"
+    },
+    "bands": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Bands",
+      "type": "array"
+    },
+    "spatial_resolution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SpatialResolution"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "label_type": {
+      "enum": [
+        "classification",
+        "segmentation",
+        "thermal_anomaly",
+        "temporal",
+        "mixed"
+      ],
+      "title": "Label Type",
+      "type": "string"
+    },
+    "label_generation_methodology": {
+      "minLength": 1,
+      "title": "Label Generation Methodology",
+      "type": "string"
+    },
+    "split_methodology": {
+      "minLength": 1,
+      "title": "Split Methodology",
+      "type": "string"
+    },
+    "known_limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Known Limitations",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Citations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "identifier",
+    "version",
+    "source_url",
+    "license",
+    "sensor",
+    "acquisition_dates",
+    "geographic_coverage",
+    "bands",
+    "spatial_resolution",
+    "label_type",
+    "label_generation_methodology",
+    "split_methodology",
+    "known_limitations",
+    "citations"
+  ],
+  "title": "DatasetMetadata",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

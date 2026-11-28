@@ -1,0 +1,409 @@
+{
+  "$defs": {
+    "Energy": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "J",
+            "Wh"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "measured",
+            "estimated"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "methodology": {
+          "minLength": 1,
+          "title": "Methodology",
+          "type": "string"
+        },
+        "boundaries": {
+          "minLength": 1,
+          "title": "Boundaries",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "source",
+        "kind",
+        "methodology",
+        "boundaries"
+      ],
+      "title": "Energy",
+      "type": "object"
+    },
+    "Threads": {
+      "additionalProperties": false,
+      "properties": {
+        "intra_op": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intra Op"
+        },
+        "inter_op": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inter Op"
+        },
+        "environment": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Environment",
+          "type": "object"
+        }
+      },
+      "title": "Threads",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "model_identifier": {
+      "minLength": 1,
+      "title": "Model Identifier",
+      "type": "string"
+    },
+    "model_name": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Name"
+    },
+    "model_version": {
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "artifact_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Artifact Sha256",
+      "type": "string"
+    },
+    "hardware_identifier": {
+      "minLength": 1,
+      "title": "Hardware Identifier",
+      "type": "string"
+    },
+    "cpu_architecture": {
+      "minLength": 1,
+      "title": "Cpu Architecture",
+      "type": "string"
+    },
+    "cpu_model": {
+      "minLength": 1,
+      "title": "Cpu Model",
+      "type": "string"
+    },
+    "gpu": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Gpu"
+    },
+    "available_memory_bytes": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Available Memory Bytes"
+    },
+    "operating_system": {
+      "minLength": 1,
+      "title": "Operating System",
+      "type": "string"
+    },
+    "backend": {
+      "minLength": 1,
+      "title": "Backend",
+      "type": "string"
+    },
+    "backend_version": {
+      "minLength": 1,
+      "title": "Backend Version",
+      "type": "string"
+    },
+    "precision": {
+      "enum": [
+        "float32",
+        "float16",
+        "float64",
+        "int8",
+        "uint8",
+        "int32",
+        "int64"
+      ],
+      "title": "Precision",
+      "type": "string"
+    },
+    "input_shape": {
+      "items": {
+        "exclusiveMinimum": 0,
+        "type": "integer"
+      },
+      "minItems": 1,
+      "title": "Input Shape",
+      "type": "array"
+    },
+    "input_layout": {
+      "default": "NCHW",
+      "minLength": 1,
+      "title": "Input Layout",
+      "type": "string"
+    },
+    "batch_axis": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": 0,
+      "title": "Batch Axis"
+    },
+    "batch_size": {
+      "exclusiveMinimum": 0,
+      "title": "Batch Size",
+      "type": "integer"
+    },
+    "threads": {
+      "$ref": "#/$defs/Threads"
+    },
+    "warmup_iterations": {
+      "minimum": 0,
+      "title": "Warmup Iterations",
+      "type": "integer"
+    },
+    "measured_iterations": {
+      "exclusiveMinimum": 0,
+      "title": "Measured Iterations",
+      "type": "integer"
+    },
+    "mean_latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mean Latency Ms"
+    },
+    "median_latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Median Latency Ms"
+    },
+    "p95_latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "P95 Latency Ms"
+    },
+    "throughput_samples_per_second": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Throughput Samples Per Second"
+    },
+    "peak_process_memory_bytes": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Peak Process Memory Bytes"
+    },
+    "accelerator_memory_bytes": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Accelerator Memory Bytes"
+    },
+    "cpu_utilization_percent": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cpu Utilization Percent"
+    },
+    "accelerator_utilization_percent": {
+      "anyOf": [
+        {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Accelerator Utilization Percent"
+    },
+    "mean_power_watts": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mean Power Watts"
+    },
+    "energy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Energy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "methodology": {
+      "minLength": 1,
+      "title": "Methodology",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "model_identifier",
+    "model_version",
+    "artifact_sha256",
+    "hardware_identifier",
+    "cpu_architecture",
+    "cpu_model",
+    "gpu",
+    "available_memory_bytes",
+    "operating_system",
+    "backend",
+    "backend_version",
+    "precision",
+    "input_shape",
+    "batch_size",
+    "threads",
+    "warmup_iterations",
+    "measured_iterations",
+    "methodology",
+    "timestamp"
+  ],
+  "title": "BenchmarkMetadata",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

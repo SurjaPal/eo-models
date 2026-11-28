@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Model artifacts and datasets belong in versioned external storage.
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.engine
+data/

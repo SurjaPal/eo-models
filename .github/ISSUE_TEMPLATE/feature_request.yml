@@ -1,0 +1,13 @@
+name: Feature request
+description: Propose a scoped public contribution
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Problem, proposed API, scope and upstream dependencies
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Tests, hardware impact and licensing
