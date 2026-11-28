@@ -1,10 +1,9 @@
 # burned-area segmentation
 
-Status: reserved; no contribution implementation is supplied yet.
+Status: **reserved; not implemented**.
 
-Target: `models/wildfire/burned-area-segmentation/`. This is an independent complete model contribution.
-See the [reviewable issue draft](../../../docs/contribution-issues/07-burned-area-segmentation.md).
-Actual GitHub issue link is added after verified publication.
+Contribution: [#7: Implement burned-area segmentation](https://github.com/leotrek/eo-models/issues/7).
 
-Bring your own adapters/models, dependencies, config, tests, docs and examples.
-No other unfinished issue or LeoTrek repository is required.
+Implement this complete independent model contribution in `models/wildfire/burned-area-segmentation/`. Include your own adapters/reference models, dependencies, configuration, tests, documentation and examples. No other unfinished issue, neighboring contribution or LeoTrek repository is required.
+
+See the [contribution guide](../../../docs/contribution-guide.md) and [template](../../../templates/model/README.md).

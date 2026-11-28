@@ -1,0 +1,297 @@
+[
+  {
+    "key": "unet-segmentation",
+    "path": "models/wildfire/unet-segmentation",
+    "number": 1,
+    "url": "https://github.com/leotrek/eo-models/issues/1",
+    "title": "Implement end-to-end U-Net wildfire segmentation",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "advanced"
+    ]
+  },
+  {
+    "key": "mobilenet-classification",
+    "path": "models/wildfire/mobilenet-classification",
+    "number": 2,
+    "url": "https://github.com/leotrek/eo-models/issues/2",
+    "title": "Implement end-to-end MobileNetV3 wildfire classification",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "classification",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "edge-computing",
+      "intermediate"
+    ]
+  },
+  {
+    "key": "mobilenet-segmentation",
+    "path": "models/wildfire/mobilenet-segmentation",
+    "number": 3,
+    "url": "https://github.com/leotrek/eo-models/issues/3",
+    "title": "Implement end-to-end MobileNetV3 wildfire segmentation",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "edge-computing",
+      "advanced"
+    ]
+  },
+  {
+    "key": "segformer-segmentation",
+    "path": "models/wildfire/segformer-segmentation",
+    "number": 4,
+    "url": "https://github.com/leotrek/eo-models/issues/4",
+    "title": "Implement end-to-end SegFormer wildfire segmentation",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "advanced"
+    ]
+  },
+  {
+    "key": "thermal-detection",
+    "path": "models/wildfire/thermal-detection",
+    "number": 5,
+    "url": "https://github.com/leotrek/eo-models/issues/5",
+    "title": "Implement thermal wildfire detection",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "thermal",
+      "edge-computing",
+      "advanced"
+    ]
+  },
+  {
+    "key": "optical-thermal-fusion",
+    "path": "models/wildfire/optical-thermal-fusion",
+    "number": 6,
+    "url": "https://github.com/leotrek/eo-models/issues/6",
+    "title": "Implement optical and thermal wildfire detection through multisensor fusion",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "multispectral",
+      "thermal",
+      "data-fusion",
+      "pytorch",
+      "advanced"
+    ]
+  },
+  {
+    "key": "burned-area-segmentation",
+    "path": "models/wildfire/burned-area-segmentation",
+    "number": 7,
+    "url": "https://github.com/leotrek/eo-models/issues/7",
+    "title": "Implement burned-area segmentation",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "segmentation",
+      "multispectral",
+      "pytorch",
+      "onnx",
+      "advanced"
+    ]
+  },
+  {
+    "key": "spread-forecasting",
+    "path": "models/wildfire/spread-forecasting",
+    "number": 8,
+    "url": "https://github.com/leotrek/eo-models/issues/8",
+    "title": "Implement wildfire spread forecasting",
+    "milestone": "Wildfire AI Models",
+    "labels": [
+      "model",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "forecasting",
+      "multispectral",
+      "pytorch",
+      "advanced"
+    ]
+  },
+  {
+    "key": "viirs-weak-labeling",
+    "path": "datasets/wildfire/viirs-weak-labeling",
+    "number": 9,
+    "url": "https://github.com/leotrek/eo-models/issues/9",
+    "title": "Implement wildfire dataset generation using VIIRS observations",
+    "milestone": "Wildfire Datasets",
+    "labels": [
+      "dataset",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "wildfire",
+      "multispectral",
+      "thermal",
+      "data-fusion",
+      "advanced"
+    ]
+  },
+  {
+    "key": "quantization",
+    "path": "optimization/quantization",
+    "number": 10,
+    "url": "https://github.com/leotrek/eo-models/issues/10",
+    "title": "Implement a model quantization toolkit",
+    "milestone": "Model Optimization",
+    "labels": [
+      "optimization",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "quantization",
+      "onnx",
+      "energy-efficiency",
+      "edge-computing",
+      "intermediate"
+    ]
+  },
+  {
+    "key": "pruning",
+    "path": "optimization/pruning",
+    "number": 11,
+    "url": "https://github.com/leotrek/eo-models/issues/11",
+    "title": "Implement a model pruning toolkit",
+    "milestone": "Model Optimization",
+    "labels": [
+      "optimization",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "pruning",
+      "pytorch",
+      "energy-efficiency",
+      "edge-computing",
+      "advanced"
+    ]
+  },
+  {
+    "key": "knowledge-distillation",
+    "path": "optimization/knowledge-distillation",
+    "number": 12,
+    "url": "https://github.com/leotrek/eo-models/issues/12",
+    "title": "Implement a knowledge distillation toolkit",
+    "milestone": "Model Optimization",
+    "labels": [
+      "optimization",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "knowledge-distillation",
+      "pytorch",
+      "energy-efficiency",
+      "edge-computing",
+      "advanced"
+    ]
+  },
+  {
+    "key": "memory-efficient-inference",
+    "path": "inference/memory-efficient-inference",
+    "number": 13,
+    "url": "https://github.com/leotrek/eo-models/issues/13",
+    "title": "Implement memory-efficient EO inference",
+    "milestone": "Edge Inference",
+    "labels": [
+      "inference",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "onnx",
+      "multispectral",
+      "edge-computing",
+      "space-computing",
+      "advanced"
+    ]
+  },
+  {
+    "key": "jetson-optimization",
+    "path": "inference/jetson-optimization",
+    "number": 14,
+    "url": "https://github.com/leotrek/eo-models/issues/14",
+    "title": "Implement NVIDIA Jetson inference optimization",
+    "milestone": "Edge Inference",
+    "labels": [
+      "inference",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "onnx",
+      "tensorrt",
+      "nvidia-jetson",
+      "energy-efficiency",
+      "edge-computing",
+      "advanced"
+    ]
+  },
+  {
+    "key": "cross-platform-inference",
+    "path": "benchmarks/cross-platform-inference",
+    "number": 15,
+    "url": "https://github.com/leotrek/eo-models/issues/15",
+    "title": "Implement cross-platform AI inference benchmarking",
+    "milestone": "Hardware Benchmarking",
+    "labels": [
+      "benchmark",
+      "enhancement",
+      "help wanted",
+      "testing",
+      "onnx",
+      "raspberry-pi",
+      "nvidia-jetson",
+      "energy-efficiency",
+      "edge-computing",
+      "space-computing",
+      "advanced"
+    ]
+  }
+]

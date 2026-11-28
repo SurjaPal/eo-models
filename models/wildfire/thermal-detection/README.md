@@ -1,10 +1,9 @@
 # thermal wildfire detection
 
-Status: reserved; no contribution implementation is supplied yet.
+Status: **reserved; not implemented**.
 
-Target: `models/wildfire/thermal-detection/`. This is an independent complete model contribution.
-See the [reviewable issue draft](../../../docs/contribution-issues/05-thermal-detection.md).
-Actual GitHub issue link is added after verified publication.
+Contribution: [#5: Implement thermal wildfire detection](https://github.com/leotrek/eo-models/issues/5).
 
-Bring your own adapters/models, dependencies, config, tests, docs and examples.
-No other unfinished issue or LeoTrek repository is required.
+Implement this complete independent model contribution in `models/wildfire/thermal-detection/`. Include your own adapters/reference models, dependencies, configuration, tests, documentation and examples. No other unfinished issue, neighboring contribution or LeoTrek repository is required.
+
+See the [contribution guide](../../../docs/contribution-guide.md) and [template](../../../templates/model/README.md).

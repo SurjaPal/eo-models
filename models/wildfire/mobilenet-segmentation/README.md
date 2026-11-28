@@ -1,10 +1,9 @@
 # end-to-end MobileNetV3 wildfire segmentation
 
-Status: reserved; no contribution implementation is supplied yet.
+Status: **reserved; not implemented**.
 
-Target: `models/wildfire/mobilenet-segmentation/`. This is an independent complete model contribution.
-See the [reviewable issue draft](../../../docs/contribution-issues/03-mobilenet-segmentation.md).
-Actual GitHub issue link is added after verified publication.
+Contribution: [#3: Implement end-to-end MobileNetV3 wildfire segmentation](https://github.com/leotrek/eo-models/issues/3).
 
-Bring your own adapters/models, dependencies, config, tests, docs and examples.
-No other unfinished issue or LeoTrek repository is required.
+Implement this complete independent model contribution in `models/wildfire/mobilenet-segmentation/`. Include your own adapters/reference models, dependencies, configuration, tests, documentation and examples. No other unfinished issue, neighboring contribution or LeoTrek repository is required.
+
+See the [contribution guide](../../../docs/contribution-guide.md) and [template](../../../templates/model/README.md).

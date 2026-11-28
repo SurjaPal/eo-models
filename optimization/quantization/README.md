@@ -1,10 +1,9 @@
 # a model quantization toolkit
 
-Status: reserved; no contribution implementation is supplied yet.
+Status: **reserved; not implemented**.
 
-Target: `optimization/quantization/`. This is an independent complete optimization contribution.
-See the [reviewable issue draft](../../docs/contribution-issues/10-quantization.md).
-Actual GitHub issue link is added after verified publication.
+Contribution: [#10: Implement a model quantization toolkit](https://github.com/leotrek/eo-models/issues/10).
 
-Bring your own adapters/models, dependencies, config, tests, docs and examples.
-No other unfinished issue or LeoTrek repository is required.
+Implement this complete independent optimization contribution in `optimization/quantization/`. Include your own adapters/reference models, dependencies, configuration, tests, documentation and examples. No other unfinished issue, neighboring contribution or LeoTrek repository is required.
+
+See the [contribution guide](../../docs/contribution-guide.md) and [template](../../templates/optimization/README.md).

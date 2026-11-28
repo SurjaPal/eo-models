@@ -1,10 +1,9 @@
 # a knowledge distillation toolkit
 
-Status: reserved; no contribution implementation is supplied yet.
+Status: **reserved; not implemented**.
 
-Target: `optimization/knowledge-distillation/`. This is an independent complete optimization contribution.
-See the [reviewable issue draft](../../docs/contribution-issues/12-knowledge-distillation.md).
-Actual GitHub issue link is added after verified publication.
+Contribution: [#12: Implement a knowledge distillation toolkit](https://github.com/leotrek/eo-models/issues/12).
 
-Bring your own adapters/models, dependencies, config, tests, docs and examples.
-No other unfinished issue or LeoTrek repository is required.
+Implement this complete independent optimization contribution in `optimization/knowledge-distillation/`. Include your own adapters/reference models, dependencies, configuration, tests, documentation and examples. No other unfinished issue, neighboring contribution or LeoTrek repository is required.
+
+See the [contribution guide](../../docs/contribution-guide.md) and [template](../../templates/optimization/README.md).

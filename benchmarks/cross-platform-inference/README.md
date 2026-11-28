@@ -1,10 +1,9 @@
 # cross-platform AI inference benchmarking
 
-Status: reserved; no contribution implementation is supplied yet.
+Status: **reserved; not implemented**.
 
-Target: `benchmarks/cross-platform-inference/`. This is an independent complete benchmark contribution.
-See the [reviewable issue draft](../../docs/contribution-issues/15-cross-platform-inference.md).
-Actual GitHub issue link is added after verified publication.
+Contribution: [#15: Implement cross-platform AI inference benchmarking](https://github.com/leotrek/eo-models/issues/15).
 
-Bring your own adapters/models, dependencies, config, tests, docs and examples.
-No other unfinished issue or LeoTrek repository is required.
+Implement this complete independent benchmark contribution in `benchmarks/cross-platform-inference/`. Include your own adapters/reference models, dependencies, configuration, tests, documentation and examples. No other unfinished issue, neighboring contribution or LeoTrek repository is required.
+
+See the [contribution guide](../../docs/contribution-guide.md) and [template](../../templates/benchmark/README.md).

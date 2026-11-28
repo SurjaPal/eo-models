@@ -1,10 +1,9 @@
 # wildfire dataset generation using VIIRS observations
 
-Status: reserved; no contribution implementation is supplied yet.
+Status: **reserved; not implemented**.
 
-Target: `datasets/wildfire/viirs-weak-labeling/`. This is an independent complete dataset contribution.
-See the [reviewable issue draft](../../../docs/contribution-issues/09-viirs-weak-labeling.md).
-Actual GitHub issue link is added after verified publication.
+Contribution: [#9: Implement wildfire dataset generation using VIIRS observations](https://github.com/leotrek/eo-models/issues/9).
 
-Bring your own adapters/models, dependencies, config, tests, docs and examples.
-No other unfinished issue or LeoTrek repository is required.
+Implement this complete independent dataset contribution in `datasets/wildfire/viirs-weak-labeling/`. Include your own adapters/reference models, dependencies, configuration, tests, documentation and examples. No other unfinished issue, neighboring contribution or LeoTrek repository is required.
+
+See the [contribution guide](../../../docs/contribution-guide.md) and [template](../../../templates/dataset/README.md).
