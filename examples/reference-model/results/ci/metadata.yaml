@@ -1,0 +1,65 @@
+schema_version: '1.0'
+identifier: reference.synthetic-logistic
+name: Synthetic logistic classifier
+version: 1.0.0
+architecture: spatial mean + linear sigmoid
+application_domain: synthetic demonstration
+task: classification
+description: Original toy model; not trained on EO data.
+license: Apache-2.0
+training_datasets:
+- name: generated-toy
+  version: '1.0'
+  location: dataset.py
+  license: Apache-2.0
+artifact:
+  location: model.json
+  sha256: 61142423bb43d511f572f5d59c6f48a6dbe6b6cb96154c6d56afb9945a361f19
+  format: tiny-logistic-v1
+input:
+  sensor: synthetic
+  modality: synthetic
+  bands:
+  - b0
+  - b1
+  - b2
+  shape:
+  - null
+  - 3
+  - 8
+  - 8
+  dtype: float32
+  layout: NCHW
+  channel_axis: 1
+  normalization:
+    method: none
+    description: Generator values; no scaling
+    parameters: {}
+output:
+  shape:
+  - null
+  - 1
+  format: probability
+  layout: NC
+  semantics: Probability of synthetic class 1; threshold 0.5, not wildfire.
+  classes:
+  - id: 0
+    name: negative
+    description: Negative generator offset
+  - id: 1
+    name: positive
+    description: Positive generator offset
+supported_backends:
+- numpy
+hardware_architectures:
+- arm64
+- amd64
+precisions:
+- float32
+evaluation_metrics:
+  synthetic_accuracy: 1.0
+  synthetic_cross_entropy: 0.010704953223466873
+benchmark_references:
+- benchmark.json
+known_limitations:
+- Toy separable data; synthetic accuracy is not real-world wildfire accuracy.
